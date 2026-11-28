@@ -53,7 +53,7 @@ export default function Home() {
             <em>culture</em>, and design.
           </h2>
           <p className="lede">
-            Through photography, moving images, and thoughtfully created objects, we explore the
+            Through photography, moving images, and thoughtfully crafted moments, we explore the
             ways in which art influences how we see and experience the world.
           </p>
           <Link href="/about" className="t-link">About Rule of Thirds</Link>

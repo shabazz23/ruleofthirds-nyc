@@ -15,7 +15,7 @@ export default function Footer() {
         <div>
           <p className="footer-brand">Rule of Thirds</p>
           <p>
-            An exercise in perspective — photography, film, art, and thoughtfully made objects.
+            An exercise in perspective — photography, film, art, and thoughtfully crafted moments.
           </p>
         </div>
         <div>
