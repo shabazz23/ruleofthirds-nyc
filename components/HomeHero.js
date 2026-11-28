@@ -49,6 +49,7 @@ const PHONE_SLIDES = [
 // Computers and tablets: wide shots of the loft, same order idea (current photo first).
 const WIDE_SLIDES = [
   { src: '/images/living-staircase.jpg', alt: 'Sunlit interior of the Golden Hour Loft studio' },
+  { video: '/images/cards-shuffle.mp4', poster: '/images/cards-shuffle-poster.jpg' },
   { src: '/images/living-wide.jpg', alt: 'The living room of the Golden Hour Loft' },
   { src: '/images/lounge-art.jpg', alt: 'Lounge corner with art on the walls in the Golden Hour Loft' },
   { src: '/images/record-wall-wide.jpg', alt: 'Framed records on the wall above the dining table' },
@@ -91,7 +92,10 @@ function Slides({ slides, query, sizes }) {
     };
   }, [query, slides.length]);
 
-  return slides.map((slide, i) => (
+  return slides.map((slide, i) =>
+    slide.video ? (
+      <SlideVideo key={slide.video} slide={slide} on={i === active} />
+    ) : (
     <Image
       key={slide.src}
       src={slide.src}
@@ -103,7 +107,34 @@ function Slides({ slides, query, sizes }) {
       sizes={sizes}
       priority={i === 0}
     />
-  ));
+    )
+  );
+}
+
+// A silent looping clip used as a slide. It only loads and plays while it is the one showing.
+function SlideVideo({ slide, on }) {
+  const ref = useRef(null);
+  useEffect(() => {
+    const v = ref.current;
+    if (!v) return;
+    if (on) {
+      v.currentTime = 0;
+      v.play().catch(() => {});
+    } else v.pause();
+  }, [on]);
+  return (
+    <video
+      ref={ref}
+      className={on ? 'is-on' : undefined}
+      src={slide.video}
+      poster={slide.poster}
+      muted
+      loop
+      playsInline
+      preload="none"
+      aria-hidden="true"
+    />
+  );
 }
 
 export default function HomeHero() {
