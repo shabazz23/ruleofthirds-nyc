@@ -115,6 +115,13 @@ export const GALLERY = [
     alt: 'Behind the scenes of a film shoot in the loft',
   },
   {
+    shape: 'portrait',
+    href: 'https://www.instagram.com/reel/DesnvUNNPH1/',
+    linkLabel: 'Boujee Delights',
+    video: { mp4: '/gallery/boujee-delights.mp4' },
+    poster: '/gallery/boujee-delights-poster.jpg',
+  },
+  {
     shape: 'square',
     links: [
       { label: 'Always 1', href: 'https://www.instagram.com/reel/DdHvxulM0ed/' },
@@ -131,7 +138,7 @@ export const GALLERY = [
     poster: '/gallery/scentbird-poster.jpg',
   },
   {
-    shape: 'wide',
+    shape: 'full',
     links: [
       { label: 'YouTube', href: 'https://www.youtube.com/watch?v=nvkdgsLvzKc' },
       { label: 'Instagram', href: 'https://www.instagram.com/smoovel_4/' },
