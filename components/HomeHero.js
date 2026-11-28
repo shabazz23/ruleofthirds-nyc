@@ -35,6 +35,66 @@ function shouldSkip() {
   }
 }
 
+// Phone homepage slideshow, in order. `pos` aims the crop for photos that are wider than a phone.
+const PHONE_SLIDES = [
+  { src: '/images/painting-sofa.jpg', alt: 'Colorful abstract painting hanging above a cream sofa in the Golden Hour Loft' },
+  { src: '/images/phone-gloves.jpg', alt: 'Painting with a pair of worn boxing gloves hanging from its frame' },
+  { src: '/images/phone-record-wall.jpg', alt: 'Framed records on the wall above the glass dining table' },
+  { src: '/images/phone-mask.jpg', alt: 'Carved mask in a patterned wooden frame' },
+  { src: '/images/phone-gold-leaf.jpg', alt: 'Abstract painting with gold leaf over deep reds and purples' },
+  { src: '/images/phone-blue-figure.jpg', alt: 'Blue figure on a red background in a black frame' },
+  { src: '/images/phone-paid-in-full.jpg', alt: 'The painting Paid In Full above a plant on a black table', pos: '48% 50%' },
+];
+const SLIDE_MS = 6000;
+
+// Starts once the opening has finished, only on phone-width screens, and never for
+// visitors who ask their device to reduce motion (they keep the first painting).
+function PhoneSlides() {
+  const [active, setActive] = useState(0);
+
+  useEffect(() => {
+    let reduce = false;
+    try {
+      reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    } catch {}
+    if (reduce) return undefined;
+    const phone = window.matchMedia('(max-width: 760px)');
+    const intro = document.getElementById('rot-intro');
+    let timer;
+    const start = () => {
+      window.clearInterval(timer);
+      timer = undefined;
+      if (!phone.matches || !intro?.hasAttribute('data-skip')) return;
+      timer = window.setInterval(() => {
+        if (!document.hidden) setActive((i) => (i + 1) % PHONE_SLIDES.length);
+      }, SLIDE_MS);
+    };
+    const watch = new MutationObserver(start);
+    if (intro) watch.observe(intro, { attributes: true, attributeFilter: ['data-skip'] });
+    phone.addEventListener('change', start);
+    start();
+    return () => {
+      window.clearInterval(timer);
+      watch.disconnect();
+      phone.removeEventListener('change', start);
+    };
+  }, []);
+
+  return PHONE_SLIDES.map((slide, i) => (
+    <Image
+      key={slide.src}
+      src={slide.src}
+      alt={i === active ? slide.alt : ''}
+      aria-hidden={i === active ? undefined : true}
+      className={i === active ? 'is-on' : undefined}
+      style={slide.pos ? { objectPosition: slide.pos } : undefined}
+      fill
+      sizes="(max-width: 760px) 100vw, 0px"
+      priority={i === 0}
+    />
+  ));
+}
+
 export default function HomeHero() {
   const stageRef = useRef(null);
   const introRef = useRef(null);
@@ -237,15 +297,9 @@ export default function HomeHero() {
         />
       </div>
 
-      {/* Phones: the colorful painting fills the space between the name and the tagline. */}
+      {/* Phones: the paintings take turns filling the first screen, every 6 seconds. */}
       <div className="hero-photo hero-photo-phone">
-        <Image
-          src="/images/painting-sofa.jpg"
-          alt="Colorful abstract painting hanging above a cream sofa in the Golden Hour Loft"
-          fill
-          sizes="(max-width: 760px) 70vw, 0px"
-          priority
-        />
+        <PhoneSlides />
       </div>
 
       <div className="hero-meta">

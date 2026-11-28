@@ -746,7 +746,8 @@ main:focus { outline: none; }
     /* Dark backing only while the photo loads; it stays hidden during the cream opening. */
     background: #2a2723;
   }
-  .hero-photo-phone img { object-position: 50% 45%; }
+  .hero-photo-phone img { object-position: 50% 45%; opacity: 0; transition: opacity 1.4s ease; }
+  .hero-photo-phone img.is-on { opacity: 1; }
   .hero-guides { z-index: 1; }
   .hero-eyebrow { grid-row: 2; margin: 0 var(--gut) 0.9rem; }
   .hero-title { grid-row: 3; margin: 0 0 0 calc(var(--gut) - 0.04em); }
