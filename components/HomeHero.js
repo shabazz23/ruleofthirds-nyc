@@ -44,6 +44,7 @@ const PHONE_SLIDES = [
   { src: '/images/phone-gold-leaf.jpg', alt: 'Abstract painting with gold leaf over deep reds and purples' },
   { src: '/images/phone-blue-figure.jpg', alt: 'Blue figure on a red background in a black frame' },
   { src: '/images/phone-paid-in-full.jpg', alt: 'The painting Paid In Full above a plant on a black table', pos: '48% 50%' },
+  { src: '/gallery/chef-marie-pancakes.jpg', alt: 'A stack of pancakes plated by Chef Marie' },
 ];
 const SLIDE_MS = 6000;
 
