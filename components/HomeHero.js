@@ -46,11 +46,21 @@ const PHONE_SLIDES = [
   { src: '/images/phone-paid-in-full.jpg', alt: 'The painting Paid In Full above a plant on a black table', pos: '48% 50%' },
   { src: '/gallery/chef-marie-pancakes.jpg', alt: 'A stack of pancakes plated by Chef Marie' },
 ];
+// Computers and tablets: wide shots of the loft, same order idea (current photo first).
+const WIDE_SLIDES = [
+  { src: '/images/living-staircase.jpg', alt: 'Sunlit interior of the Golden Hour Loft studio' },
+  { src: '/images/living-wide.jpg', alt: 'The living room of the Golden Hour Loft' },
+  { src: '/images/lounge-art.jpg', alt: 'Lounge corner with art on the walls in the Golden Hour Loft' },
+  { src: '/images/record-wall-wide.jpg', alt: 'Framed records on the wall above the dining table' },
+  { src: '/gallery/black-folks-rock.jpg', alt: 'Black Folks Rock group photo inside the Golden Hour Loft' },
+  { src: '/images/paint-class.jpg', alt: 'A paint class at long tables in the Golden Hour Loft, with the host teaching' },
+  { src: '/images/phone-paid-in-full.jpg', alt: 'The painting Paid In Full above a plant on a black table', pos: '50% 22%' },
+];
 const SLIDE_MS = 6000;
 
-// Starts once the opening has finished, only on phone-width screens, and never for
-// visitors who ask their device to reduce motion (they keep the first painting).
-function PhoneSlides() {
+// Starts once the opening has finished, only on the screen size it is for, and never for
+// visitors who ask their device to reduce motion (they keep the first picture).
+function Slides({ slides, query, sizes }) {
   const [active, setActive] = useState(0);
 
   useEffect(() => {
@@ -59,7 +69,7 @@ function PhoneSlides() {
       reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     } catch {}
     if (reduce) return undefined;
-    const phone = window.matchMedia('(max-width: 760px)');
+    const phone = window.matchMedia(query);
     const intro = document.getElementById('rot-intro');
     let timer;
     const start = () => {
@@ -67,7 +77,7 @@ function PhoneSlides() {
       timer = undefined;
       if (!phone.matches || !intro?.hasAttribute('data-skip')) return;
       timer = window.setInterval(() => {
-        if (!document.hidden) setActive((i) => (i + 1) % PHONE_SLIDES.length);
+        if (!document.hidden) setActive((i) => (i + 1) % slides.length);
       }, SLIDE_MS);
     };
     const watch = new MutationObserver(start);
@@ -79,9 +89,9 @@ function PhoneSlides() {
       watch.disconnect();
       phone.removeEventListener('change', start);
     };
-  }, []);
+  }, [query, slides.length]);
 
-  return PHONE_SLIDES.map((slide, i) => (
+  return slides.map((slide, i) => (
     <Image
       key={slide.src}
       src={slide.src}
@@ -90,7 +100,7 @@ function PhoneSlides() {
       className={i === active ? 'is-on' : undefined}
       style={slide.pos ? { objectPosition: slide.pos } : undefined}
       fill
-      sizes="(max-width: 760px) 100vw, 0px"
+      sizes={sizes}
       priority={i === 0}
     />
   ));
@@ -288,19 +298,14 @@ export default function HomeHero() {
         <p>Photography, film, art, and thoughtfully made objects.</p>
       </div>
 
-      <div className="hero-photo">
-        <Image
-          src="/images/living-staircase.jpg"
-          alt="Sunlit interior of the Golden Hour Loft studio"
-          fill
-          sizes="(max-width: 760px) 0px, 100vw"
-          priority
-        />
+      {/* Computers and tablets: wide shots of the loft take turns, every 6 seconds. */}
+      <div className="hero-photo hero-photo-wide">
+        <Slides slides={WIDE_SLIDES} query="(min-width: 761px)" sizes="(max-width: 760px) 0px, 100vw" />
       </div>
 
       {/* Phones: the paintings take turns filling the first screen, every 6 seconds. */}
       <div className="hero-photo hero-photo-phone">
-        <PhoneSlides />
+        <Slides slides={PHONE_SLIDES} query="(max-width: 760px)" sizes="(max-width: 760px) 100vw, 0px" />
       </div>
 
       <div className="hero-meta">

@@ -746,8 +746,7 @@ main:focus { outline: none; }
     /* Dark backing only while the photo loads; it stays hidden during the cream opening. */
     background: #2a2723;
   }
-  .hero-photo-phone img { object-position: 50% 45%; opacity: 0; transition: opacity 1.4s ease; }
-  .hero-photo-phone img.is-on { opacity: 1; }
+  .hero-photo-phone img { object-position: 50% 45%; }
   .hero-guides { z-index: 1; }
   .hero-eyebrow { grid-row: 2; margin: 0 var(--gut) 0.9rem; }
   .hero-title { grid-row: 3; margin: 0 0 0 calc(var(--gut) - 0.04em); }
@@ -763,7 +762,8 @@ main:focus { outline: none; }
     linear-gradient(to bottom, rgba(24, 22, 20, 0.34) 0%, rgba(24, 22, 20, 0.2) 35%, rgba(24, 22, 20, 0.52) 68%, rgba(24, 22, 20, 0.7) 100%),
     rgba(120, 116, 110, 0.18);
 }
-.hero-photo img { filter: saturate(0.88); }
+.hero-photo img { filter: saturate(0.88); opacity: 0; transition: opacity 1.4s ease; }
+.hero-photo img.is-on { opacity: 1; }
 .hero-stage:has(#rot-intro[data-skip]) .hero-guides span { background: rgba(255, 255, 255, 0.22); }
 .hero-eyebrow { color: rgba(255, 255, 255, 0.82); }
 .hero-title { color: #fff; }
