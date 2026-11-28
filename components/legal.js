@@ -7,7 +7,7 @@ export const LAST_UPDATED = 'November 18, 2026';
 export const TERMS = String.raw`
 ### 1. Overview
 
-Welcome to Rule of Thirds. The website at ruleofthirds.nyc (the "Website") is operated by Good Life Collective LLC, a Delaware limited liability company doing business as Rule of Thirds ("Rule of Thirds," "we," "our," or "us"). Rule of Thirds is a creative platform for photography, film, art, and thoughtfully made objects.
+Welcome to Rule of Thirds. The website at ruleofthirds.nyc (the "Website") is operated by Good Life Collective LLC, a Delaware limited liability company doing business as Rule of Thirds ("Rule of Thirds," "we," "our," or "us"). Rule of Thirds is a creative platform for photography, film, art, and thoughtfully crafted moments.
 
 These Terms of Service ("Terms") govern your access to and use of the Website, and your purchase of any products or services from us, including merchandise, artwork, preorders, and services purchased or reserved through the Website (together, the "Services"). Our Privacy Policy and any other policies or terms posted on the Website or presented to you at checkout or booking are part of these Terms.
 
