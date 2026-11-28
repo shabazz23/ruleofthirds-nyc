@@ -326,7 +326,7 @@ export default function HomeHero() {
 
       <div className="hero-aside">
         <p className="hero-lede">An exercise in perspective.</p>
-        <p>Photography, film, art, and thoughtfully made objects.</p>
+        <p>Photography, film, art, and thoughtfully crafted moments.</p>
       </div>
 
       {/* Computers and tablets: wide shots of the loft take turns, every 6 seconds. */}
